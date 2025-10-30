@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yasmim Poliana | Portfólio Acadêmico - Biologia</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Montserrat', 'sans-serif'],
+                        'serif': ['Playfair Display', 'serif']
+                    },
+                    colors: {
+                        'background': '#0a192f',
+                        'text-body': '#cbd5e1',
+                        'text-heading': '#e2e8f0',
+                        'primary': '#2196f3',
+                        'primary-hover': '#1976d2',
+                        'accent': '#00bcd4',
+                        'card': '#1a2b41'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'sans';
+            background-color: theme('colors.background');
+            color: theme('colors.text-body');
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'serif';
+            color: theme('colors.text-heading');
+        }
+
+        .nav-scrolled {
+            background-color: rgba(10, 25, 47, 0.8) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.1em;
+            background-color: theme('colors.accent');
+            animation: blink 0.8s infinite;
+            vertical-align: bottom;
+            margin-left: 4px;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+            transition-delay: 0.1s;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 2.5rem;
+            border-left: 3px solid theme('colors.primary');
+        }
+
+        .timeline-item:last-child {
+            border-left: 3px solid transparent;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -11px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background-color: theme('colors.background');
+            border-radius: 50%;
+            border: 4px solid theme('colors.primary');
+            box-shadow: 0 0 0 4px theme('colors.background');
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: theme('colors.card');
+            padding: 2.5rem;
+            border-radius: 12px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            color: theme('colors.text-body');
+        }
+    </style>
+</head>
+
+<body class="bg-background">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-3">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-3xl font-serif font-bold text-primary">Yasmim</a>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#sobre"
+                    class="text-text-heading font-medium hover:text-primary transition duration-300">Sobre</a>
+                <a href="#interesses"
+                    class="text-text-heading font-medium hover:text-primary transition duration-300">Interesses</a>
+                <a href="#formacao"
+                    class="text-text-heading font-medium hover:text-primary transition duration-300">Formação</a>
+                <a href="#pesquisas"
+                    class="text-text-heading font-medium hover:text-primary transition duration-300">Pesquisas</a>
+                <a href="#galeria"
+                    class="text-text-heading font-medium hover:text-primary transition duration-300">Galeria</a>
+                <a href="#contato"
+                    class="bg-primary text-white px-5 py-2 rounded-full font-bold hover:bg-primary-hover transition duration-300 shadow-md">
+                    Contato
+                </a>
+            </div>
+
+            <div class="md:hidden">
+                <button type="button" id="mobile-menu-button" aria-label="Abrir menu" aria-expanded="false"
+                    aria-controls="mobile-menu" class="text-text-heading p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-card shadow-lg absolute top-full left-0 w-full">
+            <div class="flex flex-col space-y-4 p-6">
+                <a href="#sobre"
+                    class="mobile-menu-link text-text-heading font-medium hover:text-primary transition duration-300 text-lg">Sobre</a>
+                <a href="#interesses"
+                    class="mobile-menu-link text-text-heading font-medium hover:text-primary transition duration-300 text-lg">Interesses</a>
+                <a href="#formacao"
+                    class="mobile-menu-link text-text-heading font-medium hover:text-primary transition duration-300 text-lg">Formação</a>
+                <a href="#pesquisas"
+                    class="mobile-menu-link text-text-heading font-medium hover:text-primary transition duration-300 text-lg">Pesquisas</a>
+                <a href="#galeria"
+                    class="mobile-menu-link text-text-heading font-medium hover:text-primary transition duration-300 text-lg">Galeria</a>
+                <a href="#contato"
+                    class="mobile-menu-link bg-primary text-white px-5 py-3 text-center rounded-full font-bold hover:bg-primary-hover transition duration-300 shadow-md">
+                    Contato
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container mx-auto px-6 pt-32 md:pt-40">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="scroll-reveal">
+                <span class="text-accent font-bold text-lg">CIÊNCIAS BIOLOGICAS</span>
+                <h1 class="text-5xl md:text-6xl font-serif font-extrabold my-4 text-text-heading leading-tight">
+                    Yasmim Poliana
+                </h1>
+                <h2 class="text-2xl md:text-3xl font-sans font-medium text-primary">
+                    <span id="typing-text"></span><span class="typing-cursor"></span>
+                </h2>
+                <p class="text-lg text-text-body my-8 leading-relaxed">
+                    Estudante de Biologia apaixonada por desvendar os mundos visíveis e invisíveis, com foco em
+                    zoologia, fungos, parasitas e insetos que moldam nosso ecossistema.
+                </p>
+                <a href="#pesquisas"
+                    class="inline-block bg-primary text-white px-10 py-4 text-lg rounded-full font-bold shadow-lg shadow-primary/30 hover:bg-primary-hover hover:-translate-y-1 transition-all duration-300">
+                    Explorar Minhas Pesquisas
+                </a>
+            </div>
+
+            <div class="scroll-reveal">
+                <img src="img/22.jpg" alt="Ilustração de Yasmim"
+                    class="w-full h-auto rounded-3xl shadow-2xl">
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="sobre" class="py-24 md:py-32 bg-card mt-24 md:mt-32">
+            <div class="container mx-auto px-6 grid md:grid-cols-3 gap-12 items-center">
+                <div class="md:col-span-1 scroll-reveal">
+                    <img src="img/Foto.jpg" alt="Foto de Yasmim"
+                        class="w-full max-w-xs mx-auto md:max-w-none rounded-3xl shadow-2xl transform md:-rotate-3 transition-transform duration-300 hover:rotate-0">
+                </div>
+                <div class="md:col-span-2 scroll-reveal">
+                    <span class="text-primary font-bold uppercase">Sobre Mim</span>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold my-4 text-text-heading">Explorando o mundo
+                        (in)visível.</h2>
+                    <div class="text-lg text-text-body space-y-5 leading-relaxed">
+                        <p>Sou uma estudante de Ciências Biológicas na <strong>UFPE - Universidade Federal de
+                                Pernambuco</strong>, com um fascínio profundo pelos seres que governam o mundo. Minha
+                            paixão se divide entre os reinos animal, microscópico e os artrópodes.</p>
+                        <p>Dedico meus estudos à Zoologia, Micologia (fungos), Parasitologia (parasitas) e Entomologia
+                            (insetos). Acredito que entender esses organismos é a chave para solucionar muitos dos
+                            nossos maiores desafios em saúde, agricultura e ecologia. </p>
+                        <p>Meu objetivo é seguir carreira acadêmica e me tornar uma professora ou pesquisadora nestas
+                            áreas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="interesses" class="py-24 md:py-32 bg-background">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto scroll-reveal">
+                    <span class="text-primary font-bold uppercase">Foco de Estudo</span>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold my-4 text-text-heading">Principais Áreas de
+                        Interesse</h2>
+                    <p class="text-lg text-text-body leading-relaxed">Estas são as áreas que movem minha curiosidade
+                        acadêmica e nas quais pretendo aprofundar minhas pesquisas.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16">
+                    <div
+                        class="bg-card p-8 rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 scroll-reveal">
+                        <div
+                            class="w-16 h-16 bg-primary-hover/10 text-primary-hover p-3 rounded-full flex items-center justify-center mb-6">
+                            <img src="img/inseto.png" alt="Ícone Zoologia" class="w-10 h-10 object-contain">
+                        </div>
+                        <h3 class="text-2xl font-serif font-bold mb-3 text-text-heading">Zoologia</h3>
+                        <p class="text-text-body leading-relaxed">Estudo dos animais, incluindo sua classificação,
+                            fisiologia, comportamento e distribuição.</p>
+                    </div>
+
+                    <div
+                        class="bg-card p-8 rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 scroll-reveal">
+                        <div
+                            class="w-16 h-16 bg-primary-hover/10 text-primary-hover p-3 rounded-full flex items-center justify-center mb-6">
+                            <img src="img/cogumelo.png" alt="Ícone Micologia" class="w-10 h-10 object-contain">
+                        </div>
+                        <h3 class="text-2xl font-serif font-bold mb-3 text-text-heading">Micologia</h3>
+                        <p class="text-text-body leading-relaxed">Estudo dos fungos, seu papel ecológico, potencial
+                            biotecnológico e impacto como patógenos.</p>
+                    </div>
+
+                    <div
+                        class="bg-card p-8 rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 scroll-reveal">
+                        <div
+                            class="w-16 h-16 bg-primary-hover/10 text-primary-hover p-3 rounded-full flex items-center justify-center mb-6">
+                            <img src="img/parasita.png" alt="Ícone Parasitologia" class="w-10 h-10 object-contain">
+                        </div>
+                        <h3 class="text-2xl font-serif font-bold mb-3 text-text-heading">Parasitologia</h3>
+                        <p class="text-text-body leading-relaxed">Investigação das interações entre parasitas e
+                            hospedeiros, com foco em doenças humanas e tropicais.</p>
+                    </div>
+
+                    <div
+                        class="bg-card p-8 rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 scroll-reveal">
+                        <div
+                            class="w-16 h-16 bg-primary-hover/10 text-primary-hover p-3 rounded-full flex items-center justify-center mb-6">
+                            <img src="img/borboleta.png" alt="Ícone Entomologia" class="w-10 h-10 object-contain">
+                        </div>
+                        <h3 class="text-2xl font-serif font-bold mb-3 text-text-heading">Entomologia</h3>
+                        <p class="text-text-body leading-relaxed">Estudo dos insetos, sua biologia, ecologia, e
+                            importância médica, agrícola e forense.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="formacao" class="py-24 md:py-32 bg-card">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto scroll-reveal">
+                    <span class="text-primary font-bold uppercase">Jornada</span>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold my-4 text-text-heading">Formação Acadêmica</h2>
+                </div>
+
+                <div class="max-w-3xl mx-auto mt-16 scroll-reveal">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="text-sm font-bold text-accent">2025 - Presente</span>
+                        <h3 class="text-2xl font-serif font-bold mt-1 text-text-heading">Graduação em Ciências
+                            Biológicas</h3>
+                        <p class="text-lg font-medium text-text-heading mt-1">UFPE - Ciências Biológicas (Noturno)</p>
+                        <p class="text-text-body mt-2">Incluem o estudo da vida em seus diversos níveis, começando por biologia celular e molecular, bioquímica e genética para entender os processos fundamentais de vida.
+                        </p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="text-sm font-bold text-accent">A informar</span>
+                        <h3 class="text-2xl font-serif font-bold mt-1 text-text-heading">A informar</h3>
+                        <p class="text-lg font-medium text-text-heading mt-1">A informar</p>
+                        <p class="text-text-body mt-2">A informar</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="text-sm font-bold text-accent">A informar</span>
+                        <h3 class="text-2xl font-serif font-bold mt-1 text-text-heading">A informar</h3>
+                        <p class="text-lg font-medium text-text-heading mt-1">A informar</p>
+                        <p class="text-text-body mt-2">A informar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pesquisas" class="py-24 md:py-32 bg-background">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto scroll-reveal">
+                    <span class="text-primary font-bold uppercase">Portfólio</span>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold my-4 text-text-heading">Pesquisas e Projetos
+                    </h2>
+                    <p class="text-lg text-text-body leading-relaxed">Alguns dos meus trabalhos e contribuições para o
+                        estudo da biologia.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10 mt-16">
+
+                    <div class="bg-card rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 cursor-pointer scroll-reveal"
+                        role="button" tabindex="0" data-modal-target="#modal-tcc">
+                        <img src="img/[imagem-tcc-micologia.jpg]" alt="A informar" class="w-full h-64 object-cover">
+                        <div class="p-8">
+                            <span class="text-sm font-bold text-accent">A informar</span>
+                            <h3 class="text-3xl font-serif font-bold mt-2 mb-3 text-primary">A informar</h3>
+                            <p class="text-text-body mb-5">A informar</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full">A informar</span>
+                                <span
+                                    class="bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full">A informar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-card rounded-2xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 cursor-pointer scroll-reveal"
+                        role="button" tabindex="0" data-modal-target="#modal-extensao">
+                        <img src="img/[imagem-poster-entomologia.jpg]" alt="A informar"
+                            class="w-full h-64 object-cover">
+                        <div class="p-8">
+                            <span class="text-sm font-bold text-accent">A informar</span>
+                            <h3 class="text-3xl font-serif font-bold mt-2 mb-3 text-primary">A informar</h3>
+                            <p class="text-text-body mb-5">A informar</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full">A informar</span>
+                                <span
+                                    class="bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full">A informar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="py-24 md:py-32 bg-card">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto scroll-reveal">
+                    <span class="text-primary font-bold uppercase">Registros</span>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold my-4 text-text-heading">Galeria de Campo</h2>
+                    <p class="text-lg text-text-body leading-relaxed">Uma coleção de momentos do laboratório, campo e
+                        estudos.</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 mt-16">
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/1.jpg" alt="Foto da galeria 1" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/2.jpg" alt="Foto da galeria 2" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/3.jpg" alt="Foto da galeria 3" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/4.jpg" alt="Foto da galeria 4" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/5.jpg" alt="Foto da galeria 5" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/6.jpg" alt="Foto da galeria 6" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/7.jpg" alt="Foto da galeria 7" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/8.jpg" alt="Foto da galeria 8" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/9.jpg" alt="Foto da galeria 9" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/10.jpg" alt="Foto da galeria 10" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/11.jpg" alt="Foto da galeria 11" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/12.jpg" alt="Foto da galeria 12" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/13.jpg" alt="Foto da galeria 13" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/14.jpg" alt="Foto da galeria 14" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/15.jpg" alt="Foto da galeria 15" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/16.jpg" alt="Foto da galeria 16" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/17.jpg" alt="Foto da galeria 17" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/18.jpg" alt="Foto da galeria 18" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/19.jpg" alt="Foto da galeria 19" class="w-full h-48 object-cover">
+                    </div>
+                    <div
+                        class="galeria-item bg-background rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:scale-105 scroll-reveal cursor-pointer">
+                        <img src="img/20.jpg" alt="Foto da galeria 20" class="w-full h-48 object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="py-24 md:py-32 bg-background">
+            <div class="container mx-auto px-6 text-center max-w-3xl mx-auto scroll-reveal">
+                <span class="text-primary font-bold uppercase">Conecte-se</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold my-4 text-text-heading">Vamos Conversar?</h2>
+                <p class="text-lg text-text-body leading-relaxed mb-10">
+                    Estou aberta a colaborações, oportunidades de pesquisa para o mestrado e novas conexões acadêmicas.
+                    Sinta-se à vontade para entrar em contato!
+                </p>
+                <a href="mailto:polianayasmim27@gmail.com"
+                    class="inline-block bg-primary text-white px-12 py-5 text-lg rounded-full font-bold shadow-lg shadow-primary/30 hover:bg-primary-hover hover:-translate-y-1 transition-all duration-300">
+                    Enviar um E-mail
+                </a>
+
+                <div class="flex justify-center mt-12">
+                    <a href="https://www.instagram.com/yasmim_francn/" target="_blank"
+                        class="text-text-body hover:text-primary transition-transform duration-300 transform hover:scale-110"
+                        aria-label="Instagram de Yasmim">
+                        <img src="img/Instagram.png" alt="Logo do Instagram" class="w-8 h-8">
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-background py-8 text-center border-t border-primary/20">
+        <p class="text-text-body">
+            &copy; 2025 Yasmim Poliana. Todos os direitos reservados.
+        </p>
+    </footer>
+
+
+    <div id="modal-tcc" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-tcc-title">
+        <div class="modal-content">
+            <img src="img/[imagem-tcc-micologia.jpg]" alt="Projeto"
+                class="w-full h-auto max-h-64 object-cover rounded-lg mb-6">
+            <h2 id="modal-tcc-title" class="text-3xl font-serif font-bold mb-4 text-primary">A informar</h2>
+            <div class="space-y-4 text-text-body">
+                <p>A informar</p>
+                <p><strong>Orientador(a):</strong> A informar</p>
+            </div>
+            <h3 class="font-sans font-bold text-text-heading mt-6 mb-3">Áreas de Conhecimento:</h3>
+            <div class="flex flex-wrap gap-2">
+                <span class="bg-primary/20 text-primary text-sm font-bold px-3 py-1 rounded-full">A informar</span>
+                <span class="bg-primary/20 text-primary text-sm font-bold px-3 py-1 rounded-full">A informar</span>
+                <span class="bg-primary/20 text-primary text-sm font-bold px-3 py-1 rounded-full">A informar</span>
+            </div>
+            <button data-modal-close class="modal-close" aria-label="Fechar modal">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="modal-extensao" class="modal-overlay" role="dialog" aria-modal="true"
+        aria-labelledby="modal-extensao-title">
+        <div class="modal-content">
+            <img src="img/[imagem-poster-entomologia.jpg]" alt="Projeto"
+                class="w-full h-auto max-h-64 object-cover rounded-lg mb-6">
+            <h2 id="modal-extensao-title" class="text-3xl font-serif font-bold mb-4 text-primary">A informar</h2>
+            <div class="space-y-4 text-text-body">
+                <p>A informar</p>
+            </div>
+            <h3 class="font-sans font-bold text-text-heading mt-6 mb-3">Áreas de Conhecimento:</h3>
+            <div class="flex flex-wrap gap-2">
+                <span class="bg-primary/20 text-primary text-sm font-bold px-3 py-1 rounded-full">A informar</span>
+                <span class="bg-primary/20 text-primary text-sm font-bold px-3 py-1 rounded-full">A informar</span>
+                <span class="bg-primary/20 text-primary text-sm font-bold px-3 py-1 rounded-full">A informar</span>
+            </div>
+            <div class="mt-6">
+                <a href="[link-do-poster.pdf]" target="_blank" class="text-primary font-bold hover:underline">Ver Poster
+                    &rarr;</a>
+            </div>
+            <button data-modal-close class="modal-close" aria-label="Fechar modal">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="modal-galeria" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-galeria-title">
+
+        <div class="relative">
+            <span id="modal-galeria-title" class="hidden">Imagem da Galeria</span>
+
+            <img id="modal-galeria-imagem" src="" alt="Imagem da Galeria em tamanho real"
+                class="block max-w-[90vw] max-h-[90vh] w-auto h-auto object-contain rounded-lg shadow-lg">
+
+            <button data-modal-close class="modal-close" aria-label="Fechar modal"
+                style="color: white; top: 0; right: 0; transform: translate(120%, -20%); background: rgba(0,0,0,0.5); border-radius: 50%; padding: 4px;">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const navbar = document.getElementById('navbar');
+            window.onscroll = function () {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('nav-scrolled');
+                } else {
+                    navbar.classList.remove('nav-scrolled');
+                }
+            };
+
+            const typingTextEl = document.getElementById('typing-text');
+            const wordsToType = ["Estudante de Biologia.", "Focada em Zoologia.", "Apaixonada por Micologia.", "Entusiasta de Entomologia."];
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                if (!typingTextEl) return;
+                const currentWord = wordsToType[wordIndex];
+                if (isDeleting) {
+                    typingTextEl.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingTextEl.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                if (!isDeleting && charIndex === currentWord.length) {
+                    setTimeout(() => isDeleting = true, 2000);
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    wordIndex = (wordIndex + 1) % wordsToType.length;
+                }
+
+                const typingSpeed = isDeleting ? 60 : 120;
+                setTimeout(type, typingSpeed);
+            }
+            if (typingTextEl) {
+                type();
+            }
+
+            const scrollElements = document.querySelectorAll('.scroll-reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            scrollElements.forEach(el => {
+                observer.observe(el);
+            });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+                    mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+                });
+
+                mobileMenuLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            const modalOpenTriggers = document.querySelectorAll('[data-modal-target]');
+            const modalCloseTriggers = document.querySelectorAll('[data-modal-close]');
+
+            function openModal(modal) {
+                if (modal == null) return;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal(modal) {
+                if (modal == null) return;
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            const galeriaModal = document.getElementById('modal-galeria');
+            const galeriaModalImage = document.getElementById('modal-galeria-imagem');
+            const galeriaItems = document.querySelectorAll('.galeria-item');
+
+            if (galeriaModal && galeriaModalImage && galeriaItems.length > 0) {
+                galeriaItems.forEach(item => {
+                    item.setAttribute('role', 'button');
+                    item.setAttribute('tabindex', '0');
+
+                    const openGalleryModal = () => {
+                        const img = item.querySelector('img');
+                        if (img) {
+                            galeriaModalImage.src = img.src;
+                            galeriaModalImage.alt = img.alt.replace('Foto da galeria', 'Imagem da galeria em tamanho real:');
+                            openModal(galeriaModal);
+                        }
+                    };
+
+                    item.addEventListener('click', openGalleryModal);
+
+                    item.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openGalleryModal();
+                        }
+                    });
+                });
+            }
+
+            modalOpenTriggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const modal = document.querySelector(trigger.dataset.modalTarget);
+                    openModal(modal);
+                });
+
+                trigger.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const modal = document.querySelector(trigger.dataset.modalTarget);
+                        openModal(modal);
+                    }
+                });
+            });
+
+            modalCloseTriggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const modal = trigger.closest('.modal-overlay');
+                    closeModal(modal);
+                });
+            });
+
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeModal(modal);
+                    }
+                });
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const activeModal = document.querySelector('.modal-overlay.active');
+                    closeModal(activeModal);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
